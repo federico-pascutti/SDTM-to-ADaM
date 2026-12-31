@@ -1,6 +1,6 @@
 # Copies the clean SDTM datasets of SDTM-error-sim into data/sdtm/ and writes data/sdtm/MANIFEST.csv.
 # The source folder is only read. Run once, from the project folder:
-#   Rscript data-raw/import_sdtm.R ~/proyectos/SDTM-error-sim
+#   Rscript data-raw/import_sdtm.R <SDTM-error-sim folder>
 
 source_commit <- "a498ecb35492a9f38e2fea74ba38cc28419cea54"
 domains <- c("ae", "cm", "da", "dm", "ds", "ex", "ie", "mh", "qs", "ts", "vs")

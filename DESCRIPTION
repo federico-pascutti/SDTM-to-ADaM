@@ -11,16 +11,11 @@ Depends:
     R (>= 4.5.0)
 Imports:
     admiral,
-    broom,
-    broom.helpers,
     cards,
-    cardx,
     diffdf,
     dplyr,
     emmeans,
     gt,
-    gtsummary,
     haven,
-    metacore,
     testthat,
     xportr
