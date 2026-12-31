@@ -1,0 +1,6 @@
+Comparison of ADSL: data/adam/adsl.xpt (base) and qc/qc_adsl.R (compare)
+diffdf 1.1.2 | key: USUBJID | tolerance for numbers: 1e-10
+Records: 64 and 64 | variables: 32 and 32
+Same order of variables and records: yes
+
+No issues were found!
