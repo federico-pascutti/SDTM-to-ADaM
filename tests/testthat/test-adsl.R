@@ -50,6 +50,18 @@ test_that("the program stops at an incomplete dose date or a missing disposition
   expect_error(with_input(ds = no_event), "must have a disposition event")
 })
 
+test_that("the program stops at a disposition event without a term, in a randomized subject or a screen failure", {
+  for (subject in c("FICT-RHI-201-101-001", "FICT-RHI-201-101-004")) {
+    ds <- input$ds
+    ds$DSDECOD[ds$USUBJID == subject & ds$DSCAT == "DISPOSITION EVENT"] <- ""
+    expect_error(with_input(ds = ds), paste0("Disposition event without a term: ", subject, "$"))
+  }
+})
+
+test_that("height, weight and body mass index are filled for all 64 subjects, screen failures included", {
+  expect_false(anyNA(adsl[c("HEIGHTBL", "WEIGHTBL", "BMIBL")]))
+})
+
 test_that("101-015, who took only the run-in placebo, is in no population and has no treatment dates", {
   subject <- adsl[adsl$SUBJID == "101-015", ]
   expect_equal(c(subject$FASFL, subject$SAFFL), c("N", "N"))

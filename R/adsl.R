@@ -48,7 +48,12 @@ make_adsl <- function(dm, ex, ds, ie, vs, qs) {
     convert_blanks_to_na() |>
     derive_vars_dt(new_vars_prefix = "DSST", dtc = DSSTDTC)
   randomized <- filter(ds, DSCAT == "PROTOCOL MILESTONE", DSDECOD == "RANDOMIZED")
-  disposition <- filter(ds, DSCAT == "DISPOSITION EVENT", DSDECOD != "SCREEN FAILURE")
+  events <- filter(ds, DSCAT == "DISPOSITION EVENT")
+  # Checked in all subjects, before the filter on the term: it would drop a blank one without an error
+  if (anyNA(events$DSDECOD)) {
+    stop("Disposition event without a term: ", paste(events$USUBJID[is.na(events$DSDECOD)], collapse = ", "))
+  }
+  disposition <- filter(events, DSDECOD != "SCREEN FAILURE")
   check_adsl_input(double_blind, randomized, disposition)
 
   adsl <- dm |>

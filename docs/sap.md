@@ -103,6 +103,7 @@ checks stops with the data of this study, and none changes a value. (D) A test c
 | ADSL | A screen failure does not have exactly one record in IE, or another subject has one (5.1) | "IE must have exactly one record for each screen failure and none for other subjects" |
 | ADSL | An arm is not FICT-001 10 mg or PLACEBO | "Unknown arm" |
 | ADSL | The start or end date of a double-blind dose is partial or missing | "Partial or missing double-blind dose date" |
+| ADSL | A disposition event has no term, in a randomized subject or in a screen failure | "Disposition event without a term" |
 | ADSL | A randomized subject has no disposition event, or a subject who was not randomized has one other than SCREEN FAILURE | "Every randomized subject, and no other, must have a disposition event other than SCREEN FAILURE" |
 | ADTNSS, ADVS | A visit date is partial or missing | "Partial or missing visit date" |
 | ADTNSS, ADVS | A visit is not one of the planned visits (3.3) | "Unknown visit" |

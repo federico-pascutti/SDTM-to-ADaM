@@ -20,16 +20,16 @@ ADSL,18,TRT01AN,Actual Treatment for Period 01 (N),Num,8,,,Derived,ADSL.TRT01A,F
 ADSL,19,FASFL,Full Analysis Set Population Flag,Char,1,,"Y, N",Derived,DS.DSDECOD,Y if the subject has a DS record with DSCAT = PROTOCOL MILESTONE and DSDECOD = RANDOMIZED; N otherwise,SAP 4; ICH E9 5.2.1
 ADSL,20,SAFFL,Safety Population Flag,Char,1,,"Y, N",Derived,EX.EPOCH; EX.EXSTDTC,Y if the subject has at least one EX record with EPOCH = TREATMENT and a start date; N otherwise. Records with EPOCH = RUN-IN do not count. EXDOSE = 0 is a placebo tablet and counts,SAP 4; ICH E9 6.3
 ADSL,21,RFICDT,Date of Informed Consent,Num,8,DATE9.,,Derived,DM.RFICDTC,Numeric date,ADaMIG 1.3
-ADSL,22,RANDDT,Date of Randomization,Num,8,DATE9.,,Derived,DS.DSSTDTC,Numeric date of the DS record with DSDECOD = RANDOMIZED; missing for screen failures,ADaMIG 1.3
+ADSL,22,RANDDT,Date of Randomization,Num,8,DATE9.,,Derived,DS.DSSTDTC,Numeric date of the DS record with DSCAT = PROTOCOL MILESTONE and DSDECOD = RANDOMIZED; missing for screen failures,ADaMIG 1.3
 ADSL,23,TRTSDT,Date of First Exposure to Treatment,Num,8,DATE9.,,Derived,EX.EXSTDTC; EX.EPOCH,"Earliest EXSTDTC of the EX records with EPOCH = TREATMENT; missing for screen failures. Stop if it is not equal to DM.RFSTDTC in every subject, both missing included",Protocol 2; SAP 3.2
 ADSL,24,TRTEDT,Date of Last Exposure to Treatment,Num,8,DATE9.,,Derived,EX.EXENDTC; EX.EPOCH,Latest EXENDTC of the EX records with EPOCH = TREATMENT; missing for screen failures,SAP 3.2
 ADSL,25,TRTDURD,Total Treatment Duration (Days),Num,8,,,Derived,ADSL.TRTSDT; ADSL.TRTEDT,TRTEDT - TRTSDT + 1; missing for screen failures,SAP 6
 ADSL,26,EOSSTT,End of Study Status,Char,12,,SBJTSTAT (C124296),Derived,DS.DSDECOD,From the DS record with DSCAT = DISPOSITION EVENT: COMPLETED -> COMPLETED; SCREEN FAILURE -> blank; any other value -> DISCONTINUED,SAP 5.1
 ADSL,27,EOSDT,End of Study Date,Num,8,DATE9.,,Derived,DS.DSSTDTC,Numeric date of the DS record with DSCAT = DISPOSITION EVENT; missing when EOSSTT is blank,SAP 5.1
 ADSL,28,DCSREAS,Reason for Discontinuation from Study,Char,25,,NCOMPLT,Derived,DS.DSDECOD,DSDECOD of the DS record with DSCAT = DISPOSITION EVENT when EOSSTT = DISCONTINUED; blank otherwise,SAP 5.1
-ADSL,29,HEIGHTBL,Baseline Height (cm),Num,8,,,Derived,VS.VSSTRESN,Value with VSTESTCD = HEIGHT and VISITNUM = 1,Protocol 3; SAP 3.4
-ADSL,30,WEIGHTBL,Baseline Weight (kg),Num,8,,,Derived,VS.VSSTRESN,Value with VSTESTCD = WEIGHT and VISITNUM = 1,Protocol 3; SAP 3.4
-ADSL,31,BMIBL,Baseline Body Mass Index (kg/m2),Num,8,,,Derived,ADSL.WEIGHTBL; ADSL.HEIGHTBL,WEIGHTBL / (HEIGHTBL / 100)^2; not rounded,SAP 5.2
+ADSL,29,HEIGHTBL,Baseline Height (cm),Num,8,,,Derived,VS.VSSTRESN,"Value with VSTESTCD = HEIGHT and VISITNUM = 1; filled for every subject with a value at V1, screen failures included",Protocol 3; SAP 3.4
+ADSL,30,WEIGHTBL,Baseline Weight (kg),Num,8,,,Derived,VS.VSSTRESN,"Value with VSTESTCD = WEIGHT and VISITNUM = 1; filled for every subject with a value at V1, screen failures included",Protocol 3; SAP 3.4
+ADSL,31,BMIBL,Baseline Body Mass Index (kg/m2),Num,8,,,Derived,ADSL.WEIGHTBL; ADSL.HEIGHTBL,"WEIGHTBL / (HEIGHTBL / 100)^2; not rounded; filled for every subject with height and weight at V1, screen failures included",SAP 5.2
 ADSL,32,TNSSBL,Baseline TNSS Total Score,Num,8,,,Derived,QS.QSSTRESN,"Value with QSTESTCD = TNSSTOT and VISITNUM = 2, for subjects with FASFL = Y; missing for screen failures, also for the one who reached V2",Protocol 5; SAP 3.4
 ADTNSS,1,STUDYID,Study Identifier,Char,12,,,Predecessor,ADSL.STUDYID,Copy,ADaMIG 1.3
 ADTNSS,2,USUBJID,Unique Subject Identifier,Char,20,,,Predecessor,ADSL.USUBJID,Copy; only subjects with ADSL.FASFL = Y,SAP 9

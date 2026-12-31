@@ -29,22 +29,22 @@ the same test.
 |---|---|---|---|
 | 1 | No difference in records, variables, types, values or labels. The attribute `format.sas` differed in 5 variables: `RFICDT`, `RANDDT`, `TRTSDT`, `TRTEDT`, `EOSDT` | The comparison program. The XPT file has the format of the specification (`DATE9.`), but haven returns it inside the attribute `haven_meta`, which the comparison removed | `qc/compare_adsl.R` now takes the format from `haven_meta`. Neither ADSL program was changed |
 | 2 | Zero differences | | |
+| 3 | Zero differences | Repeated after the review of the readings below | The specification is more explicit, and `R/adsl.R` has one more check. `qc/qc_adsl.R` was not changed |
 
 ## Readings of the specification
 
-Points that the second programmer reported as not explicit. Both programs read them in the same way, except
-where noted, and none changes a value in these data.
+Points that the second programmer reported as not explicit, and what was done with each one. None changes a value in these data.
 
-| Point | Reading |
-|---|---|
-| `HEIGHTBL`, `WEIGHTBL`, `BMIBL` in screen failures | Filled, because the specification does not exclude them. Tables use the full analysis set, so these values are not shown |
-| `RANDDT`: the row names `DSDECOD` = RANDOMIZED only | `DSCAT` = PROTOCOL MILESTONE is also required, as for `FASFL` |
-| `SCRFREAS`: SAP 5.1 stops at more than one criterion; the specification also stops at none, or at a record of another subject | The stricter rule of the specification |
-| Partial or missing double-blind dose dates, also for `SAFFL` | Not covered when the second program was written; now in SAP 3.6. Both programs stop; there are none |
-| `EOSSTT`: "any other value" gives DISCONTINUED, which would include a blank term | Both programs stop at a blank term in a randomized subject. In a screen failure only the second stops; the first leaves `EOSSTT` blank. There are none |
-| Visit windows (SAP 3.3) | A rule for the datasets with visits; not checked in ADSL |
-| A randomized subject without a disposition event | Not covered when the second program was written; now in SAP 3.6. Both programs stop; there are none |
+| Point | Reading | What was done |
+|---|---|---|
+| `HEIGHTBL`, `WEIGHTBL`, `BMIBL` in screen failures | Both programs fill them. Tables use the full analysis set, so these values are not shown | The specification now says that they are filled for every subject with a value at V1, screen failures included |
+| `RANDDT`: the row named `DSDECOD` = RANDOMIZED only | Both programs also require `DSCAT` = PROTOCOL MILESTONE, as for `FASFL` | The specification now asks for it |
+| `SCRFREAS`: SAP 5.1 stops at more than one criterion; the specification also stops at none, or at a record of another subject | Both programs follow the stricter rule of the specification | The stricter rule is now in SAP 3.6 |
+| Partial or missing double-blind dose dates, also for `SAFFL` | Both programs stop; there are none | Added to SAP 3.6 |
+| `EOSSTT`: "any other value" gives DISCONTINUED, which would include a blank term | Both programs stopped at a blank term in a randomized subject, but only the second in a screen failure. There are none | `R/adsl.R` now stops in both cases, with a test. Added to SAP 3.6 |
+| Visit windows (SAP 3.3) | A rule for the datasets with visits; neither program checks it in ADSL | No change: ADTNSS and ADVS check it |
+| A randomized subject without a disposition event | Both programs stop; there are none | Added to SAP 3.6 |
 
 ## Review
 
-Reviewed by the study owner: pending.
+Reviewed by the study owner: Federico Pascutti, 2026-12-31. Report and readings checked, unclear points were added to the specification.
