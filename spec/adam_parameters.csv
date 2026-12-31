@@ -1,0 +1,13 @@
+dataset,PARAMCD,PARAMN,PARAM,source,derivation,reference
+ADTNSS,TNSS01,1,TNSS Rhinorrhea (0-3),QS.QSSTRESN where QSTESTCD = TNSS01,Copy,Protocol 5
+ADTNSS,TNSS02,2,TNSS Nasal Congestion (0-3),QS.QSSTRESN where QSTESTCD = TNSS02,Copy,Protocol 5
+ADTNSS,TNSS03,3,TNSS Nasal Itching (0-3),QS.QSSTRESN where QSTESTCD = TNSS03,Copy,Protocol 5
+ADTNSS,TNSS04,4,TNSS Sneezing (0-3),QS.QSSTRESN where QSTESTCD = TNSS04,Copy,Protocol 5
+ADTNSS,TNSSTOT,5,TNSS Total Score (0-12),QS.QSSTRESN where QSTESTCD = TNSSTOT,Copy; no record when any of the 4 items is missing,Protocol 5; SAP 7.2
+ADVS,SYSBP,1,Sitting Systolic Blood Pressure (mmHg),VS.VSSTRESN where VSTESTCD = SYSBP,Copy,Protocol 3
+ADVS,DIABP,2,Sitting Diastolic Blood Pressure (mmHg),VS.VSSTRESN where VSTESTCD = DIABP,Copy,Protocol 3
+ADVS,PULSE,3,Sitting Pulse Rate (beats/min),VS.VSSTRESN where VSTESTCD = PULSE,Copy,Protocol 3
+ADVS,TEMP,4,Temperature (C),VS.VSSTRESN where VSTESTCD = TEMP,Copy,Protocol 3
+ADEX,TRTDUR,1,Double-Blind Treatment Duration (Days),ADSL.TRTDURD,Copy,SAP 6
+ADEX,TABTAKEN,2,Double-Blind Tablets Taken,DA.DASTRESN,Sum of DISPAMT minus sum of RETAMT over the bottles (DAREFID) dispensed at VISITNUM 2 and 3,SAP 6
+ADEX,COMPL,3,Double-Blind Treatment Compliance (%),ADEX TABTAKEN and TRTDUR,100 * TABTAKEN / (TRTDUR * 1 tablet per day); not rounded,Protocol 1; SAP 6
