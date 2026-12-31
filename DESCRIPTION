@@ -1,0 +1,26 @@
+Type: Project
+Package: SDTMtoADaM
+Title: ADaM Datasets and Report Tables from the SDTM of a Fictional Study
+Version: 0.1.0
+Description: Derives ADaM datasets and clinical study report tables from the
+    SDTM datasets of FICT-RHI-201, a fictional trial in seasonal allergic
+    rhinitis. All data are simulated.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 4.5.0)
+Imports:
+    admiral,
+    broom,
+    broom.helpers,
+    cards,
+    cardx,
+    diffdf,
+    dplyr,
+    emmeans,
+    gt,
+    gtsummary,
+    haven,
+    metacore,
+    testthat,
+    xportr

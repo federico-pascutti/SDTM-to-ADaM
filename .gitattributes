@@ -1,0 +1,3 @@
+# Line endings never change, so the SHA-256 of the input files stays valid in every clone.
+* text=auto eol=lf
+*.xpt binary
