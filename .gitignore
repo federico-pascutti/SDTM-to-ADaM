@@ -7,3 +7,7 @@
 # Secrets
 .Renviron
 .env
+
+# Written by testthat after a failed test
+tests/testthat/_problems/
+tests/testthat/testthat-problems.rds
