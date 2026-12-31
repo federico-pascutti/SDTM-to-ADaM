@@ -1,0 +1,12 @@
+file,records,same_size,bytes_different,same_data
+ae.xpt,89,TRUE,0,TRUE
+cm.xpt,34,TRUE,0,TRUE
+da.xpt,360,TRUE,0,TRUE
+dm.xpt,64,TRUE,0,TRUE
+ds.xpt,188,TRUE,0,TRUE
+ex.xpt,180,TRUE,0,TRUE
+ie.xpt,4,TRUE,0,TRUE
+mh.xpt,118,TRUE,0,TRUE
+qs.xpt,1220,TRUE,0,TRUE
+ts.xpt,40,TRUE,0,TRUE
+vs.xpt,1104,TRUE,0,TRUE
