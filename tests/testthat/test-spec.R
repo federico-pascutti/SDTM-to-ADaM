@@ -68,3 +68,12 @@ test_that("the efficacy footnote is the same in the SAP and the shells", {
   expect_true(any(grepl(footnote, sap, fixed = TRUE)))
   expect_true(any(grepl(footnote, shells, fixed = TRUE)))
 })
+
+test_that("the datasets have the approved labels, different from each other and not longer than 40 characters", {
+  labels <- read.csv(file.path(root, "spec", "adam_datasets.csv"))
+  expect_equal(setNames(labels$label, labels$dataset), c(
+    ADSL = "Subject-Level Analysis Dataset", ADTNSS = "TNSS Analysis Dataset", ADVS = "Vital Signs Analysis Dataset",
+    ADAE = "Adverse Events Analysis Dataset", ADEX = "Exposure Analysis Dataset"
+  ))
+  expect_true(all(nchar(labels$label) <= 40))
+})

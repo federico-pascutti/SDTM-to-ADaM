@@ -1,0 +1,6 @@
+dataset,label,structure,keys
+ADSL,Subject-Level Analysis Dataset,One record per screened subject,"STUDYID, USUBJID"
+ADTNSS,TNSS Analysis Dataset,"BDS: one record per subject, parameter, analysis visit and derivation type","STUDYID, USUBJID, PARAMCD, AVISITN, DTYPE"
+ADVS,Vital Signs Analysis Dataset,"BDS: one record per subject, parameter and analysis visit","STUDYID, USUBJID, PARAMCD, AVISITN"
+ADAE,Adverse Events Analysis Dataset,OCCDS: one record per adverse event,"STUDYID, USUBJID, AESEQ"
+ADEX,Exposure Analysis Dataset,BDS: one record per subject and parameter,"STUDYID, USUBJID, PARAMCD"

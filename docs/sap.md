@@ -87,6 +87,42 @@ The SDTM flags `QSLOBXFL` and `VSLOBXFL` are not used: they mark V1, the last vi
 No value is imputed except as stated in sections 7.3 (Week 4 TNSS, sensitivity analysis) and 8.2 (partial start dates of adverse
 events).
 
+### 3.6 Data checks that stop the program
+
+No rule exists for these cases, or they show an error in the data. The program stops with an error and writes no result. None of these
+checks stops with the data of this study, and none changes a value. (D) A test compares this list with the programs.
+
+| Data | Check | Message |
+|---|---|---|
+| Input | The file is not listed in the manifest | "Not in MANIFEST.csv" |
+| Input | The file is missing | "Missing input file" |
+| Input | The SHA-256 of the file is not that of the manifest | "SHA-256 differs from MANIFEST.csv" |
+| Input | The number of records is not that of the manifest | "Number of records differs from MANIFEST.csv" |
+| ADSL, ADAE | `TRTSDT` and `RFSTDTC` differ, or only one of them is missing (3.2) | "TRTSDT is not equal to RFSTDTC" |
+| ADSL, ADAE | ADSL and DM do not have the same subjects, once each | "ADSL and DM do not have the same subjects, once each" |
+| ADSL | A screen failure does not have exactly one record in IE, or another subject has one (5.1) | "IE must have exactly one record for each screen failure and none for other subjects" |
+| ADSL | An arm is not FICT-001 10 mg or PLACEBO | "Unknown arm" |
+| ADSL | The start or end date of a double-blind dose is partial or missing | "Partial or missing double-blind dose date" |
+| ADSL | A randomized subject has no disposition event, or a subject who was not randomized has one other than SCREEN FAILURE | "Every randomized subject, and no other, must have a disposition event other than SCREEN FAILURE" |
+| ADTNSS, ADVS | A visit date is partial or missing | "Partial or missing visit date" |
+| ADTNSS, ADVS | A visit is not one of the planned visits (3.3) | "Unknown visit" |
+| ADTNSS, ADVS | A visit is outside its window (3.3) | "Visit outside its window" |
+| ADTNSS | A subject has neither a Week 4 nor an early termination record for a parameter (7.3) | "No Week 4 and no Early Termination record" |
+| ADAE | A subject with an adverse event is not in ADSL | "Adverse event of a subject who is not in ADSL" |
+| ADAE | The month of a start date is missing (8.2) | "Start date without a month" |
+| ADAE | A start date has no day, and its month is not after the month of Day 1 (8.2) | "Partial start date not after the month of Day 1" |
+| ADAE | An end date is partial (8.2) | "Partial end date" |
+| ADAE | The severity is missing, or is not mild, moderate or severe | "Missing or unknown severity" |
+| ADEX | A bottle was returned but not dispensed; all bottles are checked, also those of the run-in | "Bottle returned but not dispensed" |
+| ADEX | A double-blind bottle has no dispensed or no returned count (6) | "Double-blind bottle without a count" |
+| ADEX | A subject has no double-blind bottle | "No double-blind bottle" |
+| Tables | A value used in the analysis of covariance is missing | "Missing value in the analysis of covariance" |
+| Tables | A reason for discontinuation has no label for the table | "Reason for discontinuation without a label" |
+| Tables | A coded value has no label for the table | "Value without a label in" |
+| Tables | A preferred term is in more than one system organ class | "A preferred term is in more than one system organ class" |
+
+The programs also stop when two records are found where one is expected, and when a dataset does not agree with the specification.
+
 ## 4. Analysis populations
 
 The protocol defines none.
@@ -154,6 +190,8 @@ observed Week 4 value (`ANL01FL` = "Y"): 58 subjects, 30 on FICT-001 and 28 on p
 - **Test:** two-sided, at the 5 % level. (D) ICH E9 3.5: "Conventionally the probability of type I error is set at 5% or less".
 - **Adjusted means** give each site the same weight. (D) This does not affect the difference between arms, because the model has no
   interaction.
+- **Adjusted means are calculated at the mean baseline TNSS of the subjects in the analysis.** (D) This is the default of the emmeans
+  package and of LSMEANS in SAS. It does not affect the difference between arms either.
 
 **Why site is in the model.** The protocol does not use the word "stratified". P1, line 23: "1:1, blocks of 4 within each site".
 Randomizing in blocks within each site makes site a stratification factor, and the SDTM records it as one (`TS`, `STRATFCT` = SITE).
@@ -247,7 +285,8 @@ No limits are applied to mark notable values. (D)
 | ADEX | BDS: one per subject and parameter | 180 | STUDYID, USUBJID, PARAMCD |
 
 ADTNSS and ADVS hold the full analysis set and the safety population, respectively, with all their visits. Records of screen failures
-stay in SDTM only. Variables and rules are in `spec/adam_spec.csv`; parameters in `spec/adam_parameters.csv`.
+stay in SDTM only. Dataset labels are in `spec/adam_datasets.csv`, variables and rules in `spec/adam_spec.csv`, and
+parameters in `spec/adam_parameters.csv`.
 
 ## 10. Tables
 
@@ -283,7 +322,18 @@ Column totals and percentages also use ADSL. ICH E3 keeps 14.3.2 to 14.3.4 for l
 
 - *d* is 0 for age, TNSS, blood pressure, pulse, height, treatment duration and tablets; 1 for weight and temperature. Body mass index and
   compliance are calculated, not collected, and use *d* = 1.
-- Values are rounded only for display, half away from zero.
+- Values are rounded only for display, half away from zero. Each value is rounded separately, so a difference can look different from the
+  subtraction of the values shown. Tables 14.2.1 and 14.2.2 have a footnote on this. (D)
+
+Other conventions (D):
+
+- A count of zero is shown as "0 (0.0)".
+- In 14.1.1, the reasons for screen failure and for discontinuation are in alphabetical order.
+- Coded values are shown as text, for example "Male" for M and "Argentina" for ARG. Terms of adverse events are shown as in the data.
+- In 14.1.2, categories have a fixed order: sex, male first; race and ethnicity, the order of the FDA safety tables guide;
+  country, alphabetical. Only values in the data are shown. "Not reported" is a category and counts in the denominator.
+- The Total column has its N in 14.1.2, and no N in 14.1.1, where the rows have different denominators.
+- The first footnote names the population, the last one says that the data are simulated. The texts are in `spec/tlf_shells.md`.
 
 ## 12. Sources
 
